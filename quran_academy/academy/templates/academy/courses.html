@@ -1,0 +1,17 @@
+{% extends "academy/base.html" %}
+{% block title %}Courses | Quran Academy{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">Learn with purpose</span><h1>Our Quran courses</h1><p>Choose a course that matches your learning goals and begin at your own pace.</p></div></section>
+<section class="section"><div class="container"><div class="course-grid course-grid-all">
+{% for course in courses %}
+<article class="course-card"><div class="course-symbol">۞</div><span class="tag">{{ course.level }}</span><h3>{{ course.title }}</h3><p>{{ course.description }}</p><div class="course-meta"><span>◷ {{ course.duration }}</span><span>{{ course.teacher }}</span></div>
+{% if user.is_authenticated %}
+    {% if course.id in enrolled_ids %}<span class="enrolled-label">✓ You are enrolled</span>
+    {% else %}<form method="post" action="{% url 'enroll_course' course.id %}">{% csrf_token %}<button class="button button-primary button-full" type="submit">Enroll in course</button></form>{% endif %}
+{% else %}<a class="button button-primary button-full" href="{% url 'register' %}">Join to enroll</a>{% endif %}
+</article>
+{% empty %}
+<div class="empty-state"><h3>No courses published yet</h3><p>The academy administrator can add courses through the admin area.</p></div>
+{% endfor %}
+</div></div></section>
+{% endblock %}
